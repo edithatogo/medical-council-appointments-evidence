@@ -47,9 +47,9 @@ jobs:
       contents: write
       issues: read
       pull-requests: read
-    uses: edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@a5f4bb000798775117aa7d6b9354da4fbdaf5738
+    uses: edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml@06cbb4d763719f0ef00ea22b519c9f496482b8de
     with:
-      standards_ref: 'a5f4bb000798775117aa7d6b9354da4fbdaf5738'
+      standards_ref: '06cbb4d763719f0ef00ea22b519c9f496482b8de'
       task_type: ${{ inputs.task_type || 'auto' }}
       task_prompt: ${{ inputs.task_prompt || '' }}
       precheck_command: 'bin="$(mktemp -d)" && python3 -Im pip install --disable-pip-version-check --only-binary=:all: --no-deps --require-hashes --target "$bin" -r /dev/stdin <<< ''uv==0.13.6 --hash=sha256:22759b8895e1103578de6fb4cd27e94b4399d021023378d29f01333717751fba'' && "$bin/bin/uv" --no-config run --no-project --python 3.15.1 python -I scripts/verify.py && git diff --check'
